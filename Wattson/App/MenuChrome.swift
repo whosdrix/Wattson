@@ -127,18 +127,22 @@ struct MenuToggleRow: View {
     @Binding var isOn: Bool
 
     var body: some View {
-        Toggle(isOn: $isOn) {
+        HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 1) {
                 Text(title)
                 if let subtitle {
                     Text(subtitle)
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
+            Spacer(minLength: 8)
+            Toggle(title, isOn: $isOn)
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .controlSize(.mini)
         }
-        .toggleStyle(.switch)
-        .controlSize(.mini)
         .font(.system(size: 13))
         .padding(.horizontal, MenuMetrics.rowInset)
         .padding(.vertical, 3)

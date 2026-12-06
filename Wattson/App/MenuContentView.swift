@@ -9,8 +9,12 @@ struct MenuContentView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             KeepAwakeMenuSection(controller: model.keepAwake)
+            MenuDivider()
             ScreenMenuSlot()
-            BatteryMenuSlot()
+            if ModuleAvailability.batteryMenu {
+                MenuDivider()
+                BatteryMenuSlot()
+            }
             MenuDivider()
             MenuRow("Settings…", action: showSettings)
                 .keyboardShortcut(",", modifiers: .command)

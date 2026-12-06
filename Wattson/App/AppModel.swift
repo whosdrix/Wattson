@@ -8,6 +8,7 @@ final class AppModel {
     let power = PowerSourceObserver()
     let loginItem = LoginItem()
     let keepAwake: KeepAwakeController
+    let screen = ScreenManager()
 
     private init() {
         keepAwake = KeepAwakeController(power: power)
@@ -15,5 +16,6 @@ final class AppModel {
 
     func start() {
         keepAwake.start()
+        screen.start()
     }
 }

@@ -178,12 +178,16 @@ struct KeepAwakeStatusLine: View {
 /// "Until an App Quits" row with a submenu of open apps.
 struct AppQuitMenu: View {
     let controller: KeepAwakeController
+    @State private var apps = Self.openApps()
+
+    private static func openApps() -> [NSRunningApplication] {
+        NSWorkspace.shared.runningApplications
+            .filter { $0.activationPolicy == .regular && $0.processIdentifier != getpid() }
+            .sorted { ($0.localizedName ?? "").localizedStandardCompare($1.localizedName ?? "") == .orderedAscending }
+    }
 
     var body: some View {
         Menu {
-            let apps = NSWorkspace.shared.runningApplications
-                .filter { $0.activationPolicy == .regular && $0.processIdentifier != getpid() }
-                .sorted { ($0.localizedName ?? "") < ($1.localizedName ?? "") }
             ForEach(apps, id: \.processIdentifier) { app in
                 Button {
                     controller.start(.appQuits(pid: app.processIdentifier, name: app.localizedName ?? "App"))
@@ -207,6 +211,8 @@ struct AppQuitMenu: View {
         .menuStyle(.button)
         .buttonStyle(MenuRowButtonStyle())
         .menuIndicator(.hidden)
+        .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didLaunchApplicationNotification)) { _ in apps = Self.openApps() }
+        .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didTerminateApplicationNotification)) { _ in apps = Self.openApps() }
     }
 
     private static func menuIcon(_ icon: NSImage) -> NSImage {

@@ -5,7 +5,7 @@ import SwiftUI
 // integrated, change only the body of your own slot here.
 
 struct ScreenMenuSlot: View {
-    var body: some View { EmptyView() }
+    var body: some View { ScreenMenuSection(manager: AppModel.shared.screen) }
 }
 
 struct BatteryMenuSlot: View {
@@ -26,6 +26,7 @@ struct BatterySettingsSlot: View {
 }
 
 enum ModuleAvailability {
+    static let batteryMenu = false
     static let screenSettings = false
     static let batterySettings = false
 }
