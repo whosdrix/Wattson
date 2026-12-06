@@ -9,13 +9,16 @@ final class AppModel {
     let loginItem = LoginItem()
     let keepAwake: KeepAwakeController
     let screen = ScreenManager()
+    let battery: BatteryManager
 
     private init() {
         keepAwake = KeepAwakeController(power: power)
+        battery = BatteryManager(power: power)
     }
 
     func start() {
         keepAwake.start()
         screen.start()
+        battery.start()
     }
 }

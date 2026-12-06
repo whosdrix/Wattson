@@ -4,6 +4,7 @@ import SwiftUI
 struct KeepAwakeMenuSection: View {
     @Bindable var controller: KeepAwakeController
     @State private var expanded: Expansion?
+    @AppStorage("menu.keepAwakeDurationsShown") private var showDurations = false
     @State private var untilTime = Calendar.current.date(byAdding: .hour, value: 2, to: .now) ?? .now
     @State private var customHours = 1
     @State private var customMinutes = 30
@@ -11,59 +12,72 @@ struct KeepAwakeMenuSection: View {
     private enum Expansion { case time, custom }
 
     var body: some View {
-        MenuSection("Keep Awake") {
-            Toggle("Keep Awake", isOn: Binding(
-                get: { controller.isActive },
-                set: { controller.setManual($0) }
-            ))
-            .labelsHidden()
-            .toggleStyle(.switch)
-            .controlSize(.small)
-        } content: {
-            KeepAwakeStatusLine(controller: controller)
-                .padding(.horizontal, MenuMetrics.rowInset)
-                .padding(.bottom, 4)
-
-            durationRow("For 15 Minutes", minutes: 15)
-            durationRow("For 1 Hour", minutes: 60)
-            durationRow("For 3 Hours", minutes: 180)
-
-            MenuRow("Until a Time…", isChecked: isUntilTime && expanded == nil, action: { toggle(.time) })
-            if expanded == .time {
-                inlinePanel {
-                    DatePicker("Time", selection: $untilTime, displayedComponents: .hourAndMinute)
-                        .labelsHidden()
-                        .datePickerStyle(.field)
-                    Spacer()
-                    Button("Start") {
-                        controller.start(untilTimeOfDay: untilTime)
-                        expanded = nil
-                    }
-                    .keyboardShortcut(.defaultAction)
-                }
+        VStack(alignment: .leading, spacing: 2) {
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                ControlToggleRow("Keep Awake",
+                                 systemImage: "cup.and.heat.waves",
+                                 status: LocalizedStringKey(KeepAwakeStatusLine.text(for: controller, now: context.date)),
+                                 tint: Design.Tint.awake,
+                                 isOn: Binding(
+                                    get: { controller.isActive },
+                                    set: { controller.setManual($0) }
+                                 ))
             }
 
-            MenuRow("Custom Duration…", action: { toggle(.custom) })
-            if expanded == .custom {
-                inlinePanel {
-                    Stepper("\(customHours) h", value: $customHours, in: 0...23)
-                        .fixedSize()
-                    Stepper("\(customMinutes) min", value: $customMinutes, in: 0...55, step: 5)
-                        .fixedSize()
-                    Spacer()
-                    Button("Start") {
-                        let total = customHours * 60 + customMinutes
-                        guard total > 0 else { return }
-                        controller.prefs.customMinutes = total
-                        controller.start(minutes: total)
-                        expanded = nil
-                    }
-                    .keyboardShortcut(.defaultAction)
-                    .disabled(customHours * 60 + customMinutes == 0)
-                }
+            MenuRow("Turn On For", subtitle: nil, action: {
+                withAnimation(.snappy(duration: 0.2)) { showDurations.toggle() }
+            }) {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .rotationEffect(.degrees(showDurations ? 90 : 0))
             }
+            if showDurations {
+                VStack(alignment: .leading, spacing: 0) {
+                    durationRow("For 15 Minutes", minutes: 15)
+                    durationRow("For 1 Hour", minutes: 60)
+                    durationRow("For 3 Hours", minutes: 180)
 
-            AppQuitMenu(controller: controller)
+                    MenuRow("Until a Time…", isChecked: isUntilTime && expanded == nil, action: { toggle(.time) })
+                    if expanded == .time {
+                        inlinePanel {
+                            DatePicker("Time", selection: $untilTime, displayedComponents: .hourAndMinute)
+                                .labelsHidden()
+                                .datePickerStyle(.field)
+                            Spacer()
+                            Button("Start") {
+                                controller.start(untilTimeOfDay: untilTime)
+                                expanded = nil
+                            }
+                            .keyboardShortcut(.defaultAction)
+                        }
+                    }
+
+                    MenuRow("Custom Duration…", action: { toggle(.custom) })
+                    if expanded == .custom {
+                        inlinePanel {
+                            Stepper("\(customHours) h", value: $customHours, in: 0...23)
+                                .fixedSize()
+                            Stepper("\(customMinutes) min", value: $customMinutes, in: 0...55, step: 5)
+                                .fixedSize()
+                            Spacer()
+                            Button("Start") {
+                                let total = customHours * 60 + customMinutes
+                                guard total > 0 else { return }
+                                controller.prefs.customMinutes = total
+                                controller.start(minutes: total)
+                                expanded = nil
+                            }
+                            .keyboardShortcut(.defaultAction)
+                            .disabled(customHours * 60 + customMinutes == 0)
+                        }
+                    }
+
+                    AppQuitMenu(controller: controller)
+
+                }
+                .padding(.leading, 12)
+            }
 
             MenuToggleRow(title: "Keep Display On", isOn: Binding(
                 get: { controller.prefs.mode == .displayAndSystem },
@@ -135,7 +149,7 @@ struct KeepAwakeStatusLine: View {
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
-            Text(text(now: context.date))
+            Text(Self.text(for: controller, now: context.date))
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
@@ -143,22 +157,21 @@ struct KeepAwakeStatusLine: View {
         }
     }
 
-    private func text(now: Date) -> String {
+    static func text(for controller: KeepAwakeController, now: Date) -> String {
         guard let reason = controller.reason else {
             if controller.autoSuppressed { return "Paused: battery at or below \(controller.prefs.batteryCutoffPercent)%" }
-            return "Off. Your Mac sleeps as set in System Settings."
+            return "Off"
         }
-        let what = controller.prefs.mode == .displayAndSystem ? "Display and Mac stay on" : "Mac stays on, display can sleep"
         switch reason {
         case .manual(let session):
             switch session.end {
             case .indefinite:
-                return "\(what) until you turn this off"
+                return controller.prefs.mode == .displayAndSystem ? "On until you turn it off" : "On, display can sleep"
             case .until(let date):
                 let left = max(0, date.timeIntervalSince(now))
                 return "Until \(date.formatted(date: .omitted, time: .shortened)), \(Self.remaining(left)) left"
             case .appQuits(_, let name):
-                return "\(what) until \(name) quits"
+                return "On until \(name) quits"
             }
         case .apps(let names):
             return "On while \(ListFormatter.localizedString(byJoining: names)) \(names.count == 1 ? "is" : "are") open"

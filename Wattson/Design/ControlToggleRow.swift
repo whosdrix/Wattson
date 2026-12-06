@@ -41,7 +41,6 @@ struct ControlToggleRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(ControlRowButtonStyle())
-        .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title))
         .accessibilityValue(isOn ? Text("On") : Text("Off"))
         .accessibilityHint(status.map { Text($0) } ?? Text(""))

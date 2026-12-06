@@ -9,12 +9,12 @@ struct ScreenMenuSlot: View {
 }
 
 struct BatteryMenuSlot: View {
-    var body: some View { EmptyView() }
+    var body: some View { BatteryMenuSection(manager: AppModel.shared.battery) }
 }
 
 /// Header accessory on the Battery section (e.g. "64 %"). Shown next to the app title.
 struct BatteryHeaderSlot: View {
-    var body: some View { EmptyView() }
+    var body: some View { BatteryHeaderAccessory(manager: AppModel.shared.battery) }
 }
 
 struct ScreenSettingsSlot: View {
@@ -22,11 +22,11 @@ struct ScreenSettingsSlot: View {
 }
 
 struct BatterySettingsSlot: View {
-    var body: some View { EmptyView() }
+    var body: some View { BatterySettingsView(manager: AppModel.shared.battery) }
 }
 
 enum ModuleAvailability {
-    static let batteryMenu = false
+    static var batteryMenu: Bool { AppModel.shared.power.hasBattery }
     static let screenSettings = false
-    static let batterySettings = false
+    static let batterySettings = true
 }
