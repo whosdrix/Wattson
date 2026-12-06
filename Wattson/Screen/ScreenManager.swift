@@ -1,32 +1,33 @@
 import AppKit
-import Combine
 import IOKit.pwr_mgt
 
 /// State and actions for the Built-in Display section.
-final class ScreenManager: ObservableObject {
-    static let shared = ScreenManager()
-
+@Observable
+final class ScreenManager {
     // Availability
-    @Published private(set) var hasBuiltInDisplay = false
-    @Published private(set) var nightShiftAvailable = false
-    @Published private(set) var trueToneAvailable = false
-    @Published private(set) var autoBrightnessAvailable = false
+    private(set) var hasBuiltInDisplay = false
+    private(set) var nightShiftAvailable = false
+    private(set) var trueToneAvailable = false
+    private(set) var autoBrightnessAvailable = false
 
-    // Toggles
-    @Published private(set) var nightShiftOn = false
-    @Published private(set) var trueToneOn = false
-    @Published private(set) var autoBrightnessOn = false
-    @Published private(set) var extraDimOn = false
-    @Published var dimAmount: Double {
+    // Current state
+    private(set) var nightShiftOn = false
+    private(set) var trueToneOn = false
+    private(set) var autoBrightnessOn = false
+    private(set) var extraDimOn = false
+
+    /// How dark Extra Dim makes the screen, 0.1 (slight) to 0.85 (very dark). Saved between launches.
+    var dimAmount: Double {
         didSet {
-            dimAmount = min(max(dimAmount, Self.dimRange.lowerBound), Self.dimRange.upperBound)
+            let clamped = min(max(dimAmount, Self.dimRange.lowerBound), Self.dimRange.upperBound)
+            if clamped != dimAmount { dimAmount = clamped; return }
             overlay.amount = dimAmount
             UserDefaults.standard.set(dimAmount, forKey: Keys.dimAmount)
         }
     }
 
-    /// The screen was turned off from Wattson and the Mac is held awake until it comes back.
-    @Published private(set) var screenIsOff = false
+    /// The screen was turned off from Wattson; the Mac is held awake until the screen comes back.
+    private(set) var screenIsOff = false
 
     static let dimRange: ClosedRange<Double> = 0.1...0.85
 
@@ -34,19 +35,34 @@ final class ScreenManager: ObservableObject {
         static let dimAmount = "screen.dimAmount"
     }
 
-    private let overlay = DimOverlay()
-    private var assertionID: IOPMAssertionID = 0
-    private var observers: [NSObjectProtocol] = []
+    @ObservationIgnored private let overlay = DimOverlay()
+    @ObservationIgnored private var assertionID: IOPMAssertionID = 0
+    @ObservationIgnored private var observers: [NSObjectProtocol] = []
 
-    private init() {
+    init() {
         let saved = UserDefaults.standard.object(forKey: Keys.dimAmount) as? Double
         dimAmount = saved ?? 0.5
         overlay.amount = dimAmount
-        observe()
+    }
+
+    func start() {
+        guard observers.isEmpty else { return }
+        let workspace = NSWorkspace.shared.notificationCenter
+        observers.append(workspace.addObserver(
+            forName: NSWorkspace.screensDidWakeNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.screenDidWake() }
+        })
+        observers.append(NotificationCenter.default.addObserver(
+            forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.refresh() }
+        })
         refresh()
     }
 
-    /// Re-reads every setting from the system. Call when the menu opens.
+    /// Re-reads every setting from the system. The menu calls this each time it opens,
+    /// since Night Shift and True Tone can also change in Control Center or on a schedule.
     func refresh() {
         hasBuiltInDisplay = BuiltInDisplay.displayID != nil
         nightShiftAvailable = WSNightShiftAvailable()
@@ -97,33 +113,22 @@ final class ScreenManager: ObservableObject {
         trueToneOn = WSTrueToneEnabled()
     }
 
-    func openAutoBrightnessSettings() {
-        BuiltInDisplay.openDisplaySettings()
-    }
-
     func setExtraDim(_ on: Bool) {
         if on { overlay.show() } else { overlay.hide() }
         extraDimOn = overlay.isShown
     }
 
+    /// Automatic brightness can only be changed in System Settings (see BuiltInDisplay).
+    func openDisplaySettings() {
+        BuiltInDisplay.openDisplaySettings()
+    }
+
     // MARK: Private
 
-    private func observe() {
-        let workspace = NSWorkspace.shared.notificationCenter
-        observers.append(workspace.addObserver(
-            forName: NSWorkspace.screensDidWakeNotification, object: nil, queue: .main
-        ) { [weak self] _ in
-            MainActor.assumeIsolated {
-                guard let self, self.screenIsOff else { return }
-                self.releaseSystemAwake()
-                self.screenIsOff = false
-            }
-        })
-        observers.append(NotificationCenter.default.addObserver(
-            forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
-        ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.refresh() }
-        })
+    private func screenDidWake() {
+        guard screenIsOff else { return }
+        releaseSystemAwake()
+        screenIsOff = false
     }
 
     private func holdSystemAwake() {
