@@ -1,0 +1,19 @@
+import Foundation
+
+/// Owns every module manager. Each module gets the shared `PowerSourceObserver`.
+@Observable
+final class AppModel {
+    static let shared = AppModel()
+
+    let power = PowerSourceObserver()
+    let loginItem = LoginItem()
+    let keepAwake: KeepAwakeController
+
+    private init() {
+        keepAwake = KeepAwakeController(power: power)
+    }
+
+    func start() {
+        keepAwake.start()
+    }
+}

@@ -1,0 +1,40 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "display-p3:0.17000,0.23000,0.56000,1.00000",
+      "display-p3:0.04500,0.06500,0.20000,1.00000"
+    ]
+  },
+  "groups" : [
+    {
+      "name" : "Bolt",
+      "layers" : [
+        { "image-name" : "bolt.svg", "name" : "bolt", "glass" : true }
+      ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "translucency" : { "enabled" : true, "value" : 0.1 },
+      "specular" : true
+    },
+    {
+      "name" : "Charge",
+      "layers" : [
+        { "image-name" : "arc.svg", "name" : "arc", "glass" : true }
+      ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.45 },
+      "translucency" : { "enabled" : true, "value" : 0.1 },
+      "specular" : true
+    },
+    {
+      "name" : "Track",
+      "layers" : [
+        { "image-name" : "track.svg", "name" : "track", "glass" : false }
+      ],
+      "shadow" : { "kind" : "none", "opacity" : 0.5 },
+      "translucency" : { "enabled" : false, "value" : 0.5 },
+      "specular" : false
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [ "macOS" ]
+  }
+}

@@ -1,0 +1,475 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0584A27197FD6F15AAD59023 /* Shell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20574CD2562D25406FBCE7C /* Shell.swift */; };
+		145235AEAE9BDDA1605FAE7A /* PowerAssertion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FFDABA08F7D4DCC536BEB7D /* PowerAssertion.swift */; };
+		1FF0B49F0846AAD0F0CEE165 /* MenuContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29638BA990967172198DC7C8 /* MenuContentView.swift */; };
+		239BCCBC23EA317FE7CAB364 /* KeepAwakeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8BCD92FB615DD0C10228963 /* KeepAwakeController.swift */; };
+		2768AB0CA6DD4C824755093B /* PrivateDisplay.m in Sources */ = {isa = PBXBuildFile; fileRef = 410DA6ECE18141E27A2670D0 /* PrivateDisplay.m */; };
+		2A5D47870BA2A327E8508EAA /* LoginItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C1A18BB817A7714791E5336 /* LoginItem.swift */; };
+		310284DEC86D54153CB52854 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8CD4DFBC7C8D356D1001837 /* Notifier.swift */; };
+		31FDB6A260E25480BBCFD606 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = F359BB28259F7E927587668A /* AppIcon.icon */; };
+		37362C3E4B9D9D2C28B5326A /* ModuleSlots.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF113F932D32CB9E448DE4D /* ModuleSlots.swift */; };
+		397BF760855CF92286164DB7 /* ScreenManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EA454E1FBC83FA2E7FDA015 /* ScreenManager.swift */; };
+		43C88193A16405BAA05321F0 /* MenuBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B04DC924A036A0DF68524E2 /* MenuBarLabel.swift */; };
+		591A4C38EA1516230E020B7A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A98384E8F57703597D348A8 /* SettingsView.swift */; };
+		6B5C740E11CED12002B28FF1 /* BuiltInDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D603CD0A24E94E5CF01138 /* BuiltInDisplay.swift */; };
+		6C5AE6FE985C5F3CFD77EB6D /* KeepAwakeSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B854F292D4F6F0B8BC8BFEF /* KeepAwakeSettingsView.swift */; };
+		6D68F2B1B3659A9B8237FACE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DB5900EFC3FC12D1C7DA96FB /* Assets.xcassets */; };
+		7906CA049F922B3BB001C7BE /* DimOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FE2065A215630F559BAF277 /* DimOverlay.swift */; };
+		81A303128DB60E84652B2D1E /* ScreenSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99C091008C2D573C50E3E894 /* ScreenSection.swift */; };
+		97FDE389410C8F18D35157A5 /* WattsonApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD3DDDEF07923116BAE8B052 /* WattsonApp.swift */; };
+		B5337C62EAC2B604E75B5CDA /* PowerSourceObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E962928D2F4CE80D431B448 /* PowerSourceObserver.swift */; };
+		C0E61B9765C81B955FF6C38B /* Privileged.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7926581912A658BC9D284ED6 /* Privileged.swift */; };
+		D5F34C694E9E54B1DC8E0728 /* KeepAwakeMenuSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4E3673DFC3C4B482B45B77B /* KeepAwakeMenuSection.swift */; };
+		E6160B0A6FE8E182A4CB7370 /* KeepAwakePreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31016917CBF6D7C352B3F378 /* KeepAwakePreferences.swift */; };
+		F53945C5C590085147F1FA69 /* MenuChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2ACD5779C17635D9E0EFDEF /* MenuChrome.swift */; };
+		F6C017C03894DB96DC773B48 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83DBCAEDA98C99EA5E6AA4F2 /* AppModel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		094F38754CE5CC7AEEEE757D /* Wattson-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Wattson-Bridging-Header.h"; sourceTree = "<group>"; };
+		0FE2065A215630F559BAF277 /* DimOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DimOverlay.swift; sourceTree = "<group>"; };
+		1B854F292D4F6F0B8BC8BFEF /* KeepAwakeSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepAwakeSettingsView.swift; sourceTree = "<group>"; };
+		1EA454E1FBC83FA2E7FDA015 /* ScreenManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenManager.swift; sourceTree = "<group>"; };
+		28D603CD0A24E94E5CF01138 /* BuiltInDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuiltInDisplay.swift; sourceTree = "<group>"; };
+		29638BA990967172198DC7C8 /* MenuContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuContentView.swift; sourceTree = "<group>"; };
+		2C1ABB08F6484DE9D491A9F7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		31016917CBF6D7C352B3F378 /* KeepAwakePreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepAwakePreferences.swift; sourceTree = "<group>"; };
+		3A98384E8F57703597D348A8 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		3E962928D2F4CE80D431B448 /* PowerSourceObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerSourceObserver.swift; sourceTree = "<group>"; };
+		410DA6ECE18141E27A2670D0 /* PrivateDisplay.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PrivateDisplay.m; sourceTree = "<group>"; };
+		5A7D2384CB76599C53240F64 /* PrivateDisplay.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PrivateDisplay.h; sourceTree = "<group>"; };
+		6C1A18BB817A7714791E5336 /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
+		6FFDABA08F7D4DCC536BEB7D /* PowerAssertion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerAssertion.swift; sourceTree = "<group>"; };
+		7926581912A658BC9D284ED6 /* Privileged.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Privileged.swift; sourceTree = "<group>"; };
+		83DBCAEDA98C99EA5E6AA4F2 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		8B04DC924A036A0DF68524E2 /* MenuBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLabel.swift; sourceTree = "<group>"; };
+		99C091008C2D573C50E3E894 /* ScreenSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenSection.swift; sourceTree = "<group>"; };
+		9CB8D1F5B00A7A3843688969 /* Wattson.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wattson.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A8CD4DFBC7C8D356D1001837 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
+		C4E3673DFC3C4B482B45B77B /* KeepAwakeMenuSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepAwakeMenuSection.swift; sourceTree = "<group>"; };
+		C8BCD92FB615DD0C10228963 /* KeepAwakeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepAwakeController.swift; sourceTree = "<group>"; };
+		CD3DDDEF07923116BAE8B052 /* WattsonApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WattsonApp.swift; sourceTree = "<group>"; };
+		D20574CD2562D25406FBCE7C /* Shell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shell.swift; sourceTree = "<group>"; };
+		DB5900EFC3FC12D1C7DA96FB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DEF113F932D32CB9E448DE4D /* ModuleSlots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModuleSlots.swift; sourceTree = "<group>"; };
+		F2ACD5779C17635D9E0EFDEF /* MenuChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuChrome.swift; sourceTree = "<group>"; };
+		F359BB28259F7E927587668A /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2B7299880021918D67DF09EC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9CB8D1F5B00A7A3843688969 /* Wattson.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		33B87F15BEE3B435D73EC3E2 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2C1ABB08F6484DE9D491A9F7 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		3AF67731A7BC66A2DC77C259 /* Wattson */ = {
+			isa = PBXGroup;
+			children = (
+				D83439E95575D7AA2FFF9143 /* App */,
+				CD276A8E2923A610DE36B13B /* Assets */,
+				FB370A7334506687F99DB37A /* KeepAwake */,
+				33B87F15BEE3B435D73EC3E2 /* Resources */,
+				8F4D4DE3CFE0F052A1294624 /* Screen */,
+				8434E14676CF3745FCC8B949 /* System */,
+			);
+			path = Wattson;
+			sourceTree = "<group>";
+		};
+		5F1B51B3C7DBC764611FC894 = {
+			isa = PBXGroup;
+			children = (
+				3AF67731A7BC66A2DC77C259 /* Wattson */,
+				2B7299880021918D67DF09EC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8434E14676CF3745FCC8B949 /* System */ = {
+			isa = PBXGroup;
+			children = (
+				A8CD4DFBC7C8D356D1001837 /* Notifier.swift */,
+				3E962928D2F4CE80D431B448 /* PowerSourceObserver.swift */,
+				5A7D2384CB76599C53240F64 /* PrivateDisplay.h */,
+				410DA6ECE18141E27A2670D0 /* PrivateDisplay.m */,
+				7926581912A658BC9D284ED6 /* Privileged.swift */,
+				D20574CD2562D25406FBCE7C /* Shell.swift */,
+				094F38754CE5CC7AEEEE757D /* Wattson-Bridging-Header.h */,
+			);
+			path = System;
+			sourceTree = "<group>";
+		};
+		8F4D4DE3CFE0F052A1294624 /* Screen */ = {
+			isa = PBXGroup;
+			children = (
+				28D603CD0A24E94E5CF01138 /* BuiltInDisplay.swift */,
+				0FE2065A215630F559BAF277 /* DimOverlay.swift */,
+				1EA454E1FBC83FA2E7FDA015 /* ScreenManager.swift */,
+				99C091008C2D573C50E3E894 /* ScreenSection.swift */,
+			);
+			path = Screen;
+			sourceTree = "<group>";
+		};
+		CD276A8E2923A610DE36B13B /* Assets */ = {
+			isa = PBXGroup;
+			children = (
+				F359BB28259F7E927587668A /* AppIcon.icon */,
+				DB5900EFC3FC12D1C7DA96FB /* Assets.xcassets */,
+			);
+			path = Assets;
+			sourceTree = "<group>";
+		};
+		D83439E95575D7AA2FFF9143 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				83DBCAEDA98C99EA5E6AA4F2 /* AppModel.swift */,
+				6C1A18BB817A7714791E5336 /* LoginItem.swift */,
+				8B04DC924A036A0DF68524E2 /* MenuBarLabel.swift */,
+				F2ACD5779C17635D9E0EFDEF /* MenuChrome.swift */,
+				29638BA990967172198DC7C8 /* MenuContentView.swift */,
+				DEF113F932D32CB9E448DE4D /* ModuleSlots.swift */,
+				3A98384E8F57703597D348A8 /* SettingsView.swift */,
+				CD3DDDEF07923116BAE8B052 /* WattsonApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		FB370A7334506687F99DB37A /* KeepAwake */ = {
+			isa = PBXGroup;
+			children = (
+				C8BCD92FB615DD0C10228963 /* KeepAwakeController.swift */,
+				C4E3673DFC3C4B482B45B77B /* KeepAwakeMenuSection.swift */,
+				31016917CBF6D7C352B3F378 /* KeepAwakePreferences.swift */,
+				1B854F292D4F6F0B8BC8BFEF /* KeepAwakeSettingsView.swift */,
+				6FFDABA08F7D4DCC536BEB7D /* PowerAssertion.swift */,
+			);
+			path = KeepAwake;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		32F8A562A2792F8D3F7586F9 /* Wattson */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C63BA61E6A9493E233184396 /* Build configuration list for PBXNativeTarget "Wattson" */;
+			buildPhases = (
+				A443BDEC04A3F5D84CC978B8 /* Sources */,
+				5CF974C6F0E74E188C443F74 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Wattson;
+			packageProductDependencies = (
+			);
+			productName = Wattson;
+			productReference = 9CB8D1F5B00A7A3843688969 /* Wattson.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DD625319218C8EBC877E7BBA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					32F8A562A2792F8D3F7586F9 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 2EA5124F421DBB138C67C1FA /* Build configuration list for PBXProject "Wattson" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 5F1B51B3C7DBC764611FC894;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2B7299880021918D67DF09EC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				32F8A562A2792F8D3F7586F9 /* Wattson */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5CF974C6F0E74E188C443F74 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				31FDB6A260E25480BBCFD606 /* AppIcon.icon in Resources */,
+				6D68F2B1B3659A9B8237FACE /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A443BDEC04A3F5D84CC978B8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F6C017C03894DB96DC773B48 /* AppModel.swift in Sources */,
+				6B5C740E11CED12002B28FF1 /* BuiltInDisplay.swift in Sources */,
+				7906CA049F922B3BB001C7BE /* DimOverlay.swift in Sources */,
+				239BCCBC23EA317FE7CAB364 /* KeepAwakeController.swift in Sources */,
+				D5F34C694E9E54B1DC8E0728 /* KeepAwakeMenuSection.swift in Sources */,
+				E6160B0A6FE8E182A4CB7370 /* KeepAwakePreferences.swift in Sources */,
+				6C5AE6FE985C5F3CFD77EB6D /* KeepAwakeSettingsView.swift in Sources */,
+				2A5D47870BA2A327E8508EAA /* LoginItem.swift in Sources */,
+				43C88193A16405BAA05321F0 /* MenuBarLabel.swift in Sources */,
+				F53945C5C590085147F1FA69 /* MenuChrome.swift in Sources */,
+				1FF0B49F0846AAD0F0CEE165 /* MenuContentView.swift in Sources */,
+				37362C3E4B9D9D2C28B5326A /* ModuleSlots.swift in Sources */,
+				310284DEC86D54153CB52854 /* Notifier.swift in Sources */,
+				145235AEAE9BDDA1605FAE7A /* PowerAssertion.swift in Sources */,
+				B5337C62EAC2B604E75B5CDA /* PowerSourceObserver.swift in Sources */,
+				2768AB0CA6DD4C824755093B /* PrivateDisplay.m in Sources */,
+				C0E61B9765C81B955FF6C38B /* Privileged.swift in Sources */,
+				397BF760855CF92286164DB7 /* ScreenManager.swift in Sources */,
+				81A303128DB60E84652B2D1E /* ScreenSection.swift in Sources */,
+				591A4C38EA1516230E020B7A /* SettingsView.swift in Sources */,
+				0584A27197FD6F15AAD59023 /* Shell.swift in Sources */,
+				97FDE389410C8F18D35157A5 /* WattsonApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		07C910CEB148C7492C141FCD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		0FB7DE3D5EEA93E648525D34 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		3F10FB5CF64951BE2441C717 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Wattson/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"-framework",
+					IOKit,
+					"-framework",
+					ServiceManagement,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.wattson.Wattson;
+				PRODUCT_NAME = Wattson;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "Wattson/System/Wattson-Bridging-Header.h";
+			};
+			name = Release;
+		};
+		79082F32BF0A731D169EFF48 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Wattson/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"-framework",
+					IOKit,
+					"-framework",
+					ServiceManagement,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.wattson.Wattson;
+				PRODUCT_NAME = Wattson;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "Wattson/System/Wattson-Bridging-Header.h";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2EA5124F421DBB138C67C1FA /* Build configuration list for PBXProject "Wattson" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0FB7DE3D5EEA93E648525D34 /* Debug */,
+				07C910CEB148C7492C141FCD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C63BA61E6A9493E233184396 /* Build configuration list for PBXNativeTarget "Wattson" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				79082F32BF0A731D169EFF48 /* Debug */,
+				3F10FB5CF64951BE2441C717 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = DD625319218C8EBC877E7BBA /* Project object */;
+}
