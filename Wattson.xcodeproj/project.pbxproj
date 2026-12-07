@@ -45,6 +45,7 @@
 		E6160B0A6FE8E182A4CB7370 /* KeepAwakePreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31016917CBF6D7C352B3F378 /* KeepAwakePreferences.swift */; };
 		EEFE40C05CEAA60ADFA1FBB8 /* ScreenMenuSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 091BC99326447D7DDC7D6671 /* ScreenMenuSection.swift */; };
 		F53945C5C590085147F1FA69 /* MenuChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2ACD5779C17635D9E0EFDEF /* MenuChrome.swift */; };
+		F6468CD34543EF329FE92442 /* ControlTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = E41EEF7383583F5FF4B81543 /* ControlTile.swift */; };
 		F6C017C03894DB96DC773B48 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83DBCAEDA98C99EA5E6AA4F2 /* AppModel.swift */; };
 /* End PBXBuildFile section */
 
@@ -91,6 +92,7 @@
 		D63595AC17F78F8419C0E877 /* BatteryPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryPreferences.swift; sourceTree = "<group>"; };
 		D6E7C028F6D0C9BC1FB24C69 /* BatteryMenuSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryMenuSection.swift; sourceTree = "<group>"; };
 		DEF113F932D32CB9E448DE4D /* ModuleSlots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModuleSlots.swift; sourceTree = "<group>"; };
+		E41EEF7383583F5FF4B81543 /* ControlTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlTile.swift; sourceTree = "<group>"; };
 		F2ACD5779C17635D9E0EFDEF /* MenuChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuChrome.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -178,6 +180,7 @@
 			children = (
 				6EED3B97C51B40879783A6F8 /* AppIcon.icon */,
 				CED6EA3172BFACE77BD2AA1F /* Assets.xcassets */,
+				E41EEF7383583F5FF4B81543 /* ControlTile.swift */,
 				244B65F944F555D59CDBF30F /* ControlToggleRow.swift */,
 				9D5973FF7861FD01C2168649 /* DesignTokens.swift */,
 				B98CD7B6BC080B2ED752A5F1 /* MenuBarGlyph.swift */,
@@ -297,6 +300,7 @@
 				7FA2FA04057F3C791671E33C /* BatterySettingsView.swift in Sources */,
 				106BEBDEB11305179F518F42 /* BatterySnapshot.swift in Sources */,
 				6B5C740E11CED12002B28FF1 /* BuiltInDisplay.swift in Sources */,
+				F6468CD34543EF329FE92442 /* ControlTile.swift in Sources */,
 				4E3DD3E1D81EB4D4690257BE /* ControlToggleRow.swift in Sources */,
 				4B82237F1368B27ABCFA2427 /* DesignTokens.swift in Sources */,
 				7906CA049F922B3BB001C7BE /* DimOverlay.swift in Sources */,

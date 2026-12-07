@@ -17,12 +17,13 @@ struct BatteryMenuSection: View {
 
                 BatteryStatsGrid(snapshot: snapshot, health: manager.health)
                     .padding(.horizontal, MenuMetrics.rowInset)
-                    .padding(.bottom, 4)
+                    .padding(.bottom, 6)
 
-                MenuDivider()
-                EnergyAppsList(apps: manager.energyApps)
+                if !manager.energyApps.isEmpty {
+                    MenuDivider()
+                    EnergyAppsList(apps: manager.energyApps)
+                }
 
-                MenuDivider()
                 MenuToggleRow(
                     title: "Low Power Mode",
                     subtitle: lowPowerSubtitle,
@@ -30,8 +31,6 @@ struct BatteryMenuSection: View {
                                   set: { manager.setLowPowerMode($0) })
                 )
                 .disabled(manager.isChangingLowPowerMode)
-
-                MenuRow("Battery Settings…", action: openSystemBatterySettings)
             }
             .onAppear { manager.setVisible(true) }
             .onDisappear { manager.setVisible(false) }
@@ -44,12 +43,6 @@ struct BatteryMenuSection: View {
             return String(localized: "Turns on at \(manager.prefs.autoLowPowerPercent)%")
         }
         return nil
-    }
-
-    private func openSystemBatterySettings() {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.Battery-Settings.extension") {
-            NSWorkspace.shared.open(url)
-        }
     }
 }
 

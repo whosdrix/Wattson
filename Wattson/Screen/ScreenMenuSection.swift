@@ -1,53 +1,40 @@
 import SwiftUI
 
-/// Built-in Display block of the menu: Extra Dim, Night Shift, True Tone,
-/// automatic brightness status, then screen off, lock and screen saver commands.
+/// Built-in Display block of the menu: a row of Control Center style buttons
+/// (Extra Dim, Night Shift, True Tone, Screen Off), and the Extra Dim slider while it is on.
 struct ScreenMenuSection: View {
     @Bindable var manager: ScreenManager
 
     var body: some View {
-        MenuSection("Built-in Display") {
+        MenuSection("Display") {
             if manager.hasBuiltInDisplay {
-                MenuToggleRow(
-                    title: "Extra Dim",
-                    subtitle: "Darker than the lowest brightness",
-                    isOn: Binding(get: { manager.extraDimOn }, set: { manager.setExtraDim($0) })
-                )
+                HStack(alignment: .top, spacing: 0) {
+                    ControlTile(title: "Extra Dim", systemImage: "sun.min", isOn: manager.extraDimOn) {
+                        manager.setExtraDim(!manager.extraDimOn)
+                    }
+                    if manager.nightShiftAvailable {
+                        ControlTile(title: "Night Shift", systemImage: "moon", isOn: manager.nightShiftOn) {
+                            manager.setNightShift(!manager.nightShiftOn)
+                        }
+                    }
+                    if manager.trueToneAvailable {
+                        ControlTile(title: "True Tone", systemImage: "circle.lefthalf.filled", isOn: manager.trueToneOn) {
+                            manager.setTrueTone(!manager.trueToneOn)
+                        }
+                    }
+                    ControlTile(title: "Screen Off", systemImage: "display", action: manager.turnScreenOff)
+                        .help("Turns the screen off. The Mac keeps running until you press a key.")
+                }
+                .padding(.horizontal, 4)
+                .padding(.top, 4)
+                .padding(.bottom, 2)
+
                 if manager.extraDimOn {
                     ExtraDimSlider(manager: manager)
                         .padding(.horizontal, MenuMetrics.rowInset)
-                        .padding(.bottom, 4)
+                        .padding(.vertical, 4)
+                        .transition(.opacity)
                 }
-                if manager.nightShiftAvailable {
-                    MenuToggleRow(
-                        title: "Night Shift",
-                        isOn: Binding(get: { manager.nightShiftOn }, set: { manager.setNightShift($0) })
-                    )
-                }
-                if manager.trueToneAvailable {
-                    MenuToggleRow(
-                        title: "True Tone",
-                        isOn: Binding(get: { manager.trueToneOn }, set: { manager.setTrueTone($0) })
-                    )
-                }
-                if manager.autoBrightnessAvailable {
-                    MenuRow("Automatic Brightness", action: manager.openDisplaySettings) {
-                        Text(manager.autoBrightnessOn ? "On" : "Off")
-                            .foregroundStyle(.secondary)
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 10, weight: .semibold))
-                            .foregroundStyle(.tertiary)
-                    }
-                    .help("Change in System Settings › Displays")
-                    .accessibilityHint("Opens Displays settings")
-                }
-
-                MenuDivider()
-
-                MenuRow("Turn Screen Off", subtitle: "Mac keeps running until you press a key",
-                        systemImage: "display", action: manager.turnScreenOff)
-                MenuRow("Lock Screen", systemImage: "lock", action: manager.lockScreen)
-                MenuRow("Start Screen Saver", systemImage: "sparkles.tv", action: manager.startScreenSaver)
             } else {
                 Text("The built-in display is off.")
                     .font(.system(size: 13))

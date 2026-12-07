@@ -1,15 +1,8 @@
 import SwiftUI
 
-/// Keep Awake block of the menu: master switch, status line, durations, closed-lid switch.
+/// Keep Awake block of the menu: main switch, how long, what the display does, closed lid.
 struct KeepAwakeMenuSection: View {
     @Bindable var controller: KeepAwakeController
-    @State private var expanded: Expansion?
-    @AppStorage("menu.keepAwakeDurationsShown") private var showDurations = false
-    @State private var untilTime = Calendar.current.date(byAdding: .hour, value: 2, to: .now) ?? .now
-    @State private var customHours = 1
-    @State private var customMinutes = 30
-
-    private enum Expansion { case time, custom }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -23,120 +16,106 @@ struct KeepAwakeMenuSection: View {
                                     set: { controller.setManual($0) }
                                  ))
             }
+            .padding(.bottom, 2)
 
-            MenuRow("Turn On For", subtitle: nil, action: {
-                withAnimation(.snappy(duration: 0.2)) { showDurations.toggle() }
-            }) {
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                    .rotationEffect(.degrees(showDurations ? 90 : 0))
-            }
-            if showDurations {
-                VStack(alignment: .leading, spacing: 0) {
-                    durationRow("For 15 Minutes", minutes: 15)
-                    durationRow("For 1 Hour", minutes: 60)
-                    durationRow("For 3 Hours", minutes: 180)
-
-                    MenuRow("Until a Time…", isChecked: isUntilTime && expanded == nil, action: { toggle(.time) })
-                    if expanded == .time {
-                        inlinePanel {
-                            DatePicker("Time", selection: $untilTime, displayedComponents: .hourAndMinute)
-                                .labelsHidden()
-                                .datePickerStyle(.field)
-                            Spacer()
-                            Button("Start") {
-                                controller.start(untilTimeOfDay: untilTime)
-                                expanded = nil
-                            }
-                            .keyboardShortcut(.defaultAction)
-                        }
-                    }
-
-                    MenuRow("Custom Duration…", action: { toggle(.custom) })
-                    if expanded == .custom {
-                        inlinePanel {
-                            Stepper("\(customHours) h", value: $customHours, in: 0...23)
-                                .fixedSize()
-                            Stepper("\(customMinutes) min", value: $customMinutes, in: 0...55, step: 5)
-                                .fixedSize()
-                            Spacer()
-                            Button("Start") {
-                                let total = customHours * 60 + customMinutes
-                                guard total > 0 else { return }
-                                controller.prefs.customMinutes = total
-                                controller.start(minutes: total)
-                                expanded = nil
-                            }
-                            .keyboardShortcut(.defaultAction)
-                            .disabled(customHours * 60 + customMinutes == 0)
-                        }
-                    }
-
-                    AppQuitMenu(controller: controller)
-
-                }
-                .padding(.leading, 12)
-            }
-
+            DurationMenu(controller: controller)
             DisplayModeMenu(controller: controller)
-            MenuToggleRow(title: "Closed-Lid Mode", subtitle: closedLidSubtitle, isOn: Binding(
+            MenuToggleRow(title: "Lid Closed", subtitle: closedLidSubtitle, isOn: Binding(
                 get: { controller.prefs.closedLid },
                 set: { controller.setClosedLid($0) }
             ))
         }
-        .onAppear {
-            let saved = max(controller.prefs.customMinutes, 5)
-            customHours = saved / 60
-            customMinutes = (saved % 60) / 5 * 5
-        }
-    }
-
-    private var isUntilTime: Bool {
-        guard case .until? = controller.session?.end else { return false }
-        return !isPreset
-    }
-
-    private var isPreset: Bool {
-        guard let session = controller.session, case .until(let end) = session.end else { return false }
-        let minutes = Int((end.timeIntervalSince(session.started) / 60).rounded())
-        return [15, 60, 180].contains(minutes)
-    }
-
-    private func durationRow(_ title: String, minutes: Int) -> some View {
-        MenuRow(title, isChecked: isCurrentPreset(minutes), action: {
-            expanded = nil
-            controller.start(minutes: minutes)
-        })
-    }
-
-    private func isCurrentPreset(_ minutes: Int) -> Bool {
-        guard let session = controller.session, case .until(let end) = session.end else { return false }
-        return Int((end.timeIntervalSince(session.started) / 60).rounded()) == minutes
-    }
-
-    private func toggle(_ expansion: Expansion) {
-        withAnimation(.snappy(duration: 0.2)) {
-            expanded = expanded == expansion ? nil : expansion
-        }
-    }
-
-    private func inlinePanel<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
-        HStack(spacing: 8) { content() }
-            .controlSize(.small)
-            .padding(.horizontal, MenuMetrics.rowInset)
-            .padding(.vertical, 6)
-            .transition(.opacity)
     }
 
     private var closedLidSubtitle: String? {
         switch controller.closedLidStatus {
-        case .off: controller.prefs.closedLid ? "Keeps running with the lid closed while on" : nil
+        case .off: controller.prefs.closedLid ? "Keeps running with the lid closed" : "Sleeps when the lid closes"
         case .on: "Safe to close the lid"
         case .working: "Applying…"
-        case .needsHelper: "Install the admin helper in Settings first"
+        case .needsHelper: "Install the helper in Settings first"
         case .failed(let message): message
         }
+    }
+}
+
+/// "Turn On For" row with a pop-up of durations and running apps.
+struct DurationMenu: View {
+    let controller: KeepAwakeController
+    @State private var apps: [NSRunningApplication] = []
+
+    private static let presets: [(String, Int)] = [
+        ("15 Minutes", 15), ("30 Minutes", 30), ("1 Hour", 60),
+        ("2 Hours", 120), ("4 Hours", 240), ("8 Hours", 480),
+    ]
+
+    var body: some View {
+        Menu {
+            Button { controller.start(.indefinite) } label: {
+                checked("Until Turned Off", controller.session?.end == .indefinite)
+            }
+            Divider()
+            ForEach(Self.presets, id: \.1) { title, minutes in
+                Button { controller.start(minutes: minutes) } label: {
+                    checked(title, currentMinutes == minutes)
+                }
+            }
+            Divider()
+            Menu("Until an App Quits") {
+                ForEach(apps, id: \.processIdentifier) { app in
+                    Button {
+                        controller.start(.appQuits(pid: app.processIdentifier, name: app.localizedName ?? "App"))
+                    } label: {
+                        if let icon = app.icon { Image(nsImage: Self.menuIcon(icon)) }
+                        Text(app.localizedName ?? "App")
+                    }
+                }
+            }
+        } label: {
+            HStack {
+                Text("Turn On For")
+                Spacer()
+                Text(currentLabel).foregroundStyle(.secondary)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.system(size: 9, weight: .semibold))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .menuStyle(.button)
+        .buttonStyle(MenuRowButtonStyle())
+        .menuIndicator(.hidden)
+        .onAppear { apps = Self.openApps() }
+        .accessibilityLabel("Turn Keep Awake on for")
+    }
+
+    private var currentMinutes: Int? {
+        guard let session = controller.session, case .until(let end) = session.end else { return nil }
+        return Int((end.timeIntervalSince(session.started) / 60).rounded())
+    }
+
+    private var currentLabel: String {
+        switch controller.session?.end {
+        case .indefinite?: "Until Turned Off"
+        case .appQuits(_, let name)?: name
+        case .until?: Self.presets.first { $0.1 == currentMinutes }?.0 ?? "Custom"
+        case nil: "Choose"
+        }
+    }
+
+    @ViewBuilder
+    private func checked(_ title: String, _ on: Bool) -> some View {
+        if on { Label(title, systemImage: "checkmark") } else { Text(title) }
+    }
+
+    private static func openApps() -> [NSRunningApplication] {
+        NSWorkspace.shared.runningApplications
+            .filter { $0.activationPolicy == .regular && $0.processIdentifier != getpid() }
+            .sorted { ($0.localizedName ?? "").localizedStandardCompare($1.localizedName ?? "") == .orderedAscending }
+    }
+
+    private static func menuIcon(_ icon: NSImage) -> NSImage {
+        let copy = icon.copy() as! NSImage
+        copy.size = NSSize(width: 16, height: 16)
+        return copy
     }
 }
 
@@ -202,7 +181,7 @@ struct DisplayModeMenu: View {
             .pickerStyle(.inline)
         } label: {
             HStack {
-                Text("Display")
+                Text("Screen")
                 Spacer()
                 Text(Self.shortTitle(controller.prefs.mode)).foregroundStyle(.secondary)
                 Image(systemName: "chevron.up.chevron.down")
@@ -213,7 +192,7 @@ struct DisplayModeMenu: View {
         .menuStyle(.button)
         .buttonStyle(MenuRowButtonStyle())
         .menuIndicator(.hidden)
-        .accessibilityLabel("Display while awake")
+        .accessibilityLabel("Screen while awake")
         .accessibilityValue(controller.prefs.mode.title)
     }
 
@@ -223,52 +202,5 @@ struct DisplayModeMenu: View {
         case .systemOnly: "Sleeps as Usual"
         case .lowEnergy: "Off After 1 Min"
         }
-    }
-}
-
-/// "Until an App Quits" row with a submenu of open apps.
-struct AppQuitMenu: View {
-    let controller: KeepAwakeController
-    @State private var apps = Self.openApps()
-
-    private static func openApps() -> [NSRunningApplication] {
-        NSWorkspace.shared.runningApplications
-            .filter { $0.activationPolicy == .regular && $0.processIdentifier != getpid() }
-            .sorted { ($0.localizedName ?? "").localizedStandardCompare($1.localizedName ?? "") == .orderedAscending }
-    }
-
-    var body: some View {
-        Menu {
-            ForEach(apps, id: \.processIdentifier) { app in
-                Button {
-                    controller.start(.appQuits(pid: app.processIdentifier, name: app.localizedName ?? "App"))
-                } label: {
-                    if let icon = app.icon {
-                        Image(nsImage: Self.menuIcon(icon))
-                    }
-                    Text(app.localizedName ?? "App")
-                }
-            }
-        } label: {
-            HStack {
-                Text("Until an App Quits")
-                Spacer()
-                if case .appQuits(_, let name)? = controller.session?.end {
-                    Text(name).foregroundStyle(.secondary)
-                    Image(systemName: "checkmark").font(.system(size: 11, weight: .semibold))
-                }
-            }
-        }
-        .menuStyle(.button)
-        .buttonStyle(MenuRowButtonStyle())
-        .menuIndicator(.hidden)
-        .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didLaunchApplicationNotification)) { _ in apps = Self.openApps() }
-        .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didTerminateApplicationNotification)) { _ in apps = Self.openApps() }
-    }
-
-    private static func menuIcon(_ icon: NSImage) -> NSImage {
-        let copy = icon.copy() as! NSImage
-        copy.size = NSSize(width: 16, height: 16)
-        return copy
     }
 }
