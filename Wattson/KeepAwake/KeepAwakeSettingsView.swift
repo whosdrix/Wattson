@@ -10,14 +10,19 @@ struct KeepAwakeSettingsView: View {
     var body: some View {
         Form {
             Section {
-                Picker("While awake", selection: Binding(
+                Picker("Display while awake", selection: Binding(
                     get: { controller.prefs.mode },
                     set: { controller.setMode($0) }
                 )) {
-                    Text("Keep display and Mac on").tag(KeepAwakePreferences.Mode.displayAndSystem)
-                    Text("Keep Mac on, let display sleep").tag(KeepAwakePreferences.Mode.systemOnly)
+                    Text("Stays on").tag(KeepAwakePreferences.Mode.displayAndSystem)
+                    Text("Sleeps as usual").tag(KeepAwakePreferences.Mode.systemOnly)
+                    Text("Turns off after 1 minute without input").tag(KeepAwakePreferences.Mode.lowEnergy)
                 }
                 .pickerStyle(.radioGroup)
+            } footer: {
+                Text("The Mac and its apps keep running in every option. A display that is off uses the least energy.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
 
             Section {
@@ -56,7 +61,7 @@ struct KeepAwakeSettingsView: View {
                     set: { controller.setClosedLid($0) }
                 )) {
                     Text("Closed-lid mode")
-                    Text("While Keep Awake is on, your Mac keeps running with the lid closed. The display turns off. Needs the admin helper in General.")
+                    Text("While Keep Awake is on, sleep is turned off completely, so your Mac keeps running with the lid closed, even on battery without a display. Sleep comes back when Keep Awake ends, when Wattson quits, and within seconds if Wattson crashes. Needs the admin helper in General.")
                 }
                 .disabled(!Privileged.helperInstalled && !controller.prefs.closedLid)
             } footer: {

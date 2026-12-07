@@ -1,4 +1,5 @@
 import AppKit
+import CoreGraphics
 
 /// Decides whether the Mac should stay awake and holds the matching power assertion.
 ///
@@ -46,6 +47,11 @@ final class KeepAwakeController {
     @ObservationIgnored private var lastOnAC = true
     @ObservationIgnored private var lidTask: Task<Void, Never>?
     @ObservationIgnored private let lidAppliedKey = "keepAwake.closedLidApplied"
+    @ObservationIgnored private let sleepGuard = SleepGuard()
+    @ObservationIgnored private var idleTimer: Timer?
+
+    /// Seconds without keyboard, mouse or trackpad input before low-energy mode turns the display off.
+    static let lowEnergyIdleSeconds: TimeInterval = 60
 
     init(power: PowerSourceObserver) {
         self.power = power
@@ -95,6 +101,7 @@ final class KeepAwakeController {
 
     func prepareForTermination() {
         assertion.release()
+        sleepGuard.disarm()
         if UserDefaults.standard.bool(forKey: lidAppliedKey) {
             Privileged.restoreSleepBlocking()
             UserDefaults.standard.set(false, forKey: lidAppliedKey)
@@ -235,7 +242,35 @@ final class KeepAwakeController {
         } else {
             assertion.release()
         }
+        updateIdleWatch(isActive && prefs.mode == .lowEnergy)
         updateClosedLid(wantDisabled: isActive && prefs.closedLid)
+    }
+
+    // MARK: Low-energy display
+
+    /// Turns the display off. The Mac keeps running; any key or click wakes the display.
+    private func turnDisplayOff() {
+        Task { _ = await Shell.run("/usr/bin/pmset", ["displaysleepnow"]) }
+    }
+
+    private func updateIdleWatch(_ on: Bool) {
+        guard on != (idleTimer != nil) else { return }
+        idleTimer?.invalidate()
+        idleTimer = nil
+        guard on else { return }
+        let timer = Timer(timeInterval: 10, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.checkIdleDisplay() }
+        }
+        timer.tolerance = 3
+        RunLoop.main.add(timer, forMode: .common)
+        idleTimer = timer
+    }
+
+    private func checkIdleDisplay() {
+        let anyInput = CGEventType(rawValue: UInt32.max)!
+        let idle = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: anyInput)
+        guard idle >= Self.lowEnergyIdleSeconds, CGDisplayIsAsleep(CGMainDisplayID()) == 0 else { return }
+        turnDisplayOff()
     }
 
     private func describe(_ reason: Reason) -> String {
@@ -264,7 +299,10 @@ final class KeepAwakeController {
         closedLidStatus = .working
         lidTask = Task { [lidAppliedKey] in
             do {
+                // Arm the guard before disabling sleep, so a crash in between still restores it.
+                if wantDisabled { sleepGuard.arm() }
                 try await Privileged.pmset(["-a", "disablesleep", wantDisabled ? "1" : "0"], interactive: false)
+                if !wantDisabled { sleepGuard.disarm() }
                 UserDefaults.standard.set(wantDisabled, forKey: lidAppliedKey)
                 closedLidStatus = wantDisabled ? .on : .off
             } catch {
@@ -277,14 +315,19 @@ final class KeepAwakeController {
         }
     }
 
-    /// If Wattson quit or crashed with sleep disabled, turn sleep back on.
+    /// Matches the saved flag to the real `SleepDisabled` value after launch. If an earlier run
+    /// left sleep disabled, `apply()` then turns it back on unless Keep Awake wants it off.
     private func reconcileClosedLidAfterLaunch() {
         Task {
-            if await Privileged.sleepDisabled(), UserDefaults.standard.bool(forKey: lidAppliedKey) == false,
-               prefs.closedLid {
+            let disabled = await Privileged.sleepDisabled()
+            if !disabled {
+                // Restored by the sleep guard or by hand.
+                UserDefaults.standard.set(false, forKey: lidAppliedKey)
+            } else if UserDefaults.standard.bool(forKey: lidAppliedKey) == false, prefs.closedLid {
                 // Disabled by an earlier Wattson run that lost its flag. Treat it as ours.
                 UserDefaults.standard.set(true, forKey: lidAppliedKey)
             }
+            if UserDefaults.standard.bool(forKey: lidAppliedKey) { sleepGuard.arm() }
             apply()
         }
     }

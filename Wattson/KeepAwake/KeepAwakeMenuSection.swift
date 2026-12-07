@@ -79,10 +79,7 @@ struct KeepAwakeMenuSection: View {
                 .padding(.leading, 12)
             }
 
-            MenuToggleRow(title: "Keep Display On", isOn: Binding(
-                get: { controller.prefs.mode == .displayAndSystem },
-                set: { controller.setMode($0 ? .displayAndSystem : .systemOnly) }
-            ))
+            DisplayModeMenu(controller: controller)
             MenuToggleRow(title: "Closed-Lid Mode", subtitle: closedLidSubtitle, isOn: Binding(
                 get: { controller.prefs.closedLid },
                 set: { controller.setClosedLid($0) }
@@ -134,8 +131,8 @@ struct KeepAwakeMenuSection: View {
 
     private var closedLidSubtitle: String? {
         switch controller.closedLidStatus {
-        case .off: controller.prefs.closedLid ? "Mac keeps running with the lid shut while awake" : nil
-        case .on: "Lid can be closed. Sleep is disabled."
+        case .off: controller.prefs.closedLid ? "Keeps running with the lid closed while on" : nil
+        case .on: "Safe to close the lid"
         case .working: "Applying…"
         case .needsHelper: "Install the admin helper in Settings first"
         case .failed(let message): message
@@ -166,7 +163,7 @@ struct KeepAwakeStatusLine: View {
         case .manual(let session):
             switch session.end {
             case .indefinite:
-                return controller.prefs.mode == .displayAndSystem ? "On until you turn it off" : "On, display can sleep"
+                return "On until you turn it off"
             case .until(let date):
                 let left = max(0, date.timeIntervalSince(now))
                 return "Until \(date.formatted(date: .omitted, time: .shortened)), \(Self.remaining(left)) left"
@@ -185,6 +182,47 @@ struct KeepAwakeStatusLine: View {
         formatter.unitsStyle = .abbreviated
         formatter.allowedUnits = seconds >= 3600 ? [.hour, .minute] : [.minute, .second]
         return formatter.string(from: seconds) ?? ""
+    }
+}
+
+/// "Display" row with a pop-up of what the display does while the Mac is kept awake.
+struct DisplayModeMenu: View {
+    let controller: KeepAwakeController
+
+    var body: some View {
+        Menu {
+            Picker("While Awake", selection: Binding(
+                get: { controller.prefs.mode },
+                set: { controller.setMode($0) }
+            )) {
+                ForEach(KeepAwakePreferences.Mode.allCases) { mode in
+                    Text(mode.title).tag(mode)
+                }
+            }
+            .pickerStyle(.inline)
+        } label: {
+            HStack {
+                Text("Display")
+                Spacer()
+                Text(Self.shortTitle(controller.prefs.mode)).foregroundStyle(.secondary)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.system(size: 9, weight: .semibold))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .menuStyle(.button)
+        .buttonStyle(MenuRowButtonStyle())
+        .menuIndicator(.hidden)
+        .accessibilityLabel("Display while awake")
+        .accessibilityValue(controller.prefs.mode.title)
+    }
+
+    static func shortTitle(_ mode: KeepAwakePreferences.Mode) -> String {
+        switch mode {
+        case .displayAndSystem: "Stays On"
+        case .systemOnly: "Sleeps as Usual"
+        case .lowEnergy: "Off After 1 Min"
+        }
     }
 }
 

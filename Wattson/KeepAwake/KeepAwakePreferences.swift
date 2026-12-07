@@ -4,14 +4,19 @@ import Foundation
 @Observable
 final class KeepAwakePreferences {
     enum Mode: String, CaseIterable, Identifiable {
+        /// Display and Mac stay on.
         case displayAndSystem
+        /// Mac stays on, the display sleeps on its usual idle timer.
         case systemOnly
+        /// Mac stays on, the display turns off after a minute without input.
+        case lowEnergy
 
         var id: Self { self }
         var title: String {
             switch self {
-            case .displayAndSystem: "Display and system"
-            case .systemOnly: "System only"
+            case .displayAndSystem: "Display Stays On"
+            case .systemOnly: "Display Sleeps as Usual"
+            case .lowEnergy: "Display Off After 1 Minute"
             }
         }
     }
@@ -32,6 +37,7 @@ final class KeepAwakePreferences {
             "keepAwake.cutoffEnabled": true,
             "keepAwake.cutoffPercent": 10,
             "keepAwake.customMinutes": 90,
+            "keepAwake.closedLid": true,
         ])
         mode = Mode(rawValue: defaults.string(forKey: "keepAwake.mode") ?? "") ?? .displayAndSystem
         triggerApps = defaults.stringArray(forKey: "keepAwake.triggerApps") ?? []
