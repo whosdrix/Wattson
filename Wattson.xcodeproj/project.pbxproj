@@ -33,6 +33,7 @@
 		7906CA049F922B3BB001C7BE /* DimOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FE2065A215630F559BAF277 /* DimOverlay.swift */; };
 		7FA2FA04057F3C791671E33C /* BatterySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1248EAC3AA025299D565A7 /* BatterySettingsView.swift */; };
 		81ED70A8C9DD89FDE2AA110B /* BatteryMenuSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6E7C028F6D0C9BC1FB24C69 /* BatteryMenuSection.swift */; };
+		96A45220EE6FFC5B3DF5751F /* SleepGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C5714505A28482D0229C970 /* SleepGuard.swift */; };
 		97FDE389410C8F18D35157A5 /* WattsonApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD3DDDEF07923116BAE8B052 /* WattsonApp.swift */; };
 		9878E7FC77C7FB224C3B019B /* BatteryFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78B6E0690A4D9B81BBF822DF /* BatteryFormat.swift */; };
 		B5337C62EAC2B604E75B5CDA /* PowerSourceObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E962928D2F4CE80D431B448 /* PowerSourceObserver.swift */; };
@@ -67,6 +68,7 @@
 		410DA6ECE18141E27A2670D0 /* PrivateDisplay.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PrivateDisplay.m; sourceTree = "<group>"; };
 		499A7FB47E54EA9B64ECBFD1 /* StatTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatTile.swift; sourceTree = "<group>"; };
 		5A7D2384CB76599C53240F64 /* PrivateDisplay.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PrivateDisplay.h; sourceTree = "<group>"; };
+		5C5714505A28482D0229C970 /* SleepGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepGuard.swift; sourceTree = "<group>"; };
 		6C1A18BB817A7714791E5336 /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
 		6EED3B97C51B40879783A6F8 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		6FFDABA08F7D4DCC536BEB7D /* PowerAssertion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerAssertion.swift; sourceTree = "<group>"; };
@@ -209,6 +211,7 @@
 				31016917CBF6D7C352B3F378 /* KeepAwakePreferences.swift */,
 				1B854F292D4F6F0B8BC8BFEF /* KeepAwakeSettingsView.swift */,
 				6FFDABA08F7D4DCC536BEB7D /* PowerAssertion.swift */,
+				5C5714505A28482D0229C970 /* SleepGuard.swift */,
 			);
 			path = KeepAwake;
 			sourceTree = "<group>";
@@ -318,6 +321,7 @@
 				4380F86934270503601309B5 /* SectionHeader.swift in Sources */,
 				591A4C38EA1516230E020B7A /* SettingsView.swift in Sources */,
 				0584A27197FD6F15AAD59023 /* Shell.swift in Sources */,
+				96A45220EE6FFC5B3DF5751F /* SleepGuard.swift in Sources */,
 				E1714DA5C269B471100C810C /* StatTile.swift in Sources */,
 				E466874A69148BBCF759A1A2 /* Surfaces.swift in Sources */,
 				97FDE389410C8F18D35157A5 /* WattsonApp.swift in Sources */,
