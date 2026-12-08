@@ -10,7 +10,7 @@ Build and run:
 
 Swift 6, default actor isolation is `MainActor`. Mark background work `nonisolated` or use `Task.detached`.
 
-## Folders and owners
+## Folders
 
 | Folder | Owns |
 | --- | --- |
@@ -21,8 +21,7 @@ Swift 6, default actor isolation is `MainActor`. Mark background work `nonisolat
 | `Wattson/Battery/` | Battery module |
 | `Wattson/Design/` | App icon, menu bar glyphs, styling |
 
-Edit only your own folder. Commit only your own paths (`git add Wattson/Battery`), never `git add -A`.
-Several threads share this checkout.
+Keep changes inside the module they belong to.
 
 ## Module contract
 
@@ -35,9 +34,8 @@ Each module provides:
    Keep the menu short; put options in the settings pane.
 3. Optional settings pane: `struct XSettingsView: View`, a `Form` with `.formStyle(.grouped)`.
 
-The App owner wires them into `AppModel`, `App/ModuleSlots.swift` (menu and settings slots) and
-`App/SettingsView.swift`. To try your section before it is wired in, edit only your own slot's body in
-`ModuleSlots.swift` and say so when you hand over.
+`App/` wires them into `AppModel`, `App/ModuleSlots.swift` (menu and settings slots) and
+`App/SettingsView.swift`. A new module plugs in through its slot in `ModuleSlots.swift`.
 
 Menu order: Keep Awake, Screen, Battery, then Settings and Quit.
 
@@ -46,7 +44,7 @@ Menu order: Keep Awake, Screen, Battery, then Settings and Quit.
 - `PowerSourceObserver` (`AppModel.shared.power`): `percent`, `onAC`, `hasBattery`, `onChange { }`. Use it instead of a second IOPS listener.
 - `Privileged.pmset(["-a", "lowpowermode", "1"])`: runs as root. Uses the optional sudoers helper
   (no prompt) when installed, otherwise the macOS admin prompt. The helper only allows
-  `pmset -a disablesleep 0|1` and `pmset -a lowpowermode 0|1`. Need another command? Ask the App owner to add it to `Privileged.allowedCommands`.
+  `pmset -a disablesleep 0|1` and `pmset -a lowpowermode 0|1`. Adding a command means adding it to `Privileged.allowedCommands`; users must reinstall the helper.
 - `Shell.run(path, args)`: async process runner.
 - `Notifier.post(id:title:body:)`: local notification.
 - `System/PrivateDisplay.h`: runtime-resolved private APIs, safe if a symbol is missing:
